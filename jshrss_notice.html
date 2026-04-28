@@ -1,0 +1,2410 @@
+<!doctype html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>江苏省人力资源和社会保障厅</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1,user-scalable=no">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+	<!--css调用-->
+	<link rel="stylesheet" type="text/css" href="pages/doublePublic/css/zcgg.css"/>
+	<link rel="stylesheet" type="text/css" href="pages/doublePublic/css/wsgg.css"/>
+	<!--行政许可 -->
+	<link rel="stylesheet" type="text/css" href="pages/doublePublic/css/xzxk.css"/>
+	<!-- 工伤认定、劳动能力 -->
+	<link rel="stylesheet" type="text/css" href="pages/doublePublic/css/gsrdldnl0228.css"/>
+
+	<link rel="stylesheet" type="text/css" href="pages/doublePublic/layui/css/layui.css" />
+	<link rel="stylesheet" href="pages/doublePublic/layui/css/modules/layer/default/layer.css"  media="all">
+	<link rel="stylesheet" href="pages/doublePublic/css/reveal.css">
+<!--	<script src="pages/doublePublic/js/jquery-3.2.1.min.js"></script>-->
+	<!--行政许可e -->
+	<link href="css/notice.css" rel="stylesheet" type="text/css">
+	<!--css调用 end-->
+	<link rel="stylesheet" type="text/css" href="css/pagination.css"/>
+</head>
+<body>
+<div class="fwqd_ejbox">
+	<div  class="fwqd_ejbox_left">
+		<ul class="">
+			<li id="two1" onclick="setTab(1)"><a><span>全省仲裁公告</span></a></li>
+			<li id="two2" onclick="setTab(2)"><a><span>仲裁文书公告</span></a></li>
+			<li id="two3" style="display: block;" onclick="setTab(3)"><a><span>行政许可/行政处罚公示</span></a></li>
+			<li id="two4" onclick="setTab(4)"><a><span>劳动能力再次鉴定公告</span></a></li>
+			<li id="two5" onclick="setTab(5)"><a><span>招考招聘公告</span></a></li>
+			<li id="two6" onclick="setTab(6)"><a><span>职称评审公示公告</span></a></li>
+			<li id="two7" onclick="setTab(7)"><a><span>人力资源业务备案公告</span></a></li>
+			<li id="two8" style="display: none;" onclick="setTab(8)"><a><span>人才落户公示</span></a></li>
+			<li id="two9" onclick="setTab(9)"><a style="line-height: 0.24rem;padding:5px 0"><span>工伤认定、劳动能力鉴定文书公告</span></a></li>
+			<li id="two10" onclick="setTab(10)"><a style="line-height: 0.24rem;padding:5px 0"><span>工程完工无拖欠农民工工资公示</span></a></li>
+			<li id="two11" onclick="setTab(11)"><a ><span>特殊工种提前退休人员公示</span></a></li>
+			<li id="two12" onclick="setTab(12)"><a ><span>病残津贴领取人员公示</span></a></li>
+		</ul>
+	</div>
+	<div class="clear"></div>
+</div>
+
+<div class="fwqd_ejbox_right" style="min-height:620px">
+	<!--全省仲裁公告-->
+	<div id="con_two_1" style="display: none">
+		<div class="wsgg_content">
+			<div class="wsgg_box">
+				<div class="wsgg_cx">
+					<div class="layui-form" >
+						<div style="float:left">
+							<select id="areaCity" name="areaCity" lay-filter="aihao" >
+								<option value="" selected="">请选择地区</option>
+								<option value="320000">江苏省</option>
+								<option value="329900">江苏省本级</option>
+								<option value="320100">南京市</option>
+								<option value="320200">无锡市</option>
+								<option value="320300">徐州市</option>
+								<option value="320400">常州市</option>
+								<option value="320500">苏州市</option>
+								<option value="320600">南通市</option>
+								<option value="320700">连云港市</option>
+								<option value="320800">淮安市</option>
+								<option value="320900">盐城市</option>
+								<option value="321000">扬州市</option>
+								<option value="321100">镇江市</option>
+								<option value="321200">泰州市</option>
+								<option value="321300">宿迁市</option>
+							</select>
+						</div>
+						<input type="text" id="arbitrationName" name="arbitrationName" placeholder="请输入单位名称">
+						<input type="text" id="arbitrationContent" name="arbitrationContent" placeholder="请输入劳动者姓名">
+						<button class="layui-btn"  onclick="searchZcgg();"><i class="inco_xzykcx"></i>查询</button>
+						<div class="clear"></div>
+					</div>
+				</div>
+
+				<!--列表-->
+				<div class="list" id="noticeListShow" name="noticeListShow">
+					<!--列表 end-->
+
+				</div>
+				<!--分页-->
+				<div id="notice_serviceList_page" class="pagefather"></div>
+				<!--分页 end-->
+
+				<div class="clear"></div>
+			</div>
+		</div>
+	</div>
+	<!--全省仲裁公告 end-->
+
+	<div id="con_two_2" style="display: none" >
+		<div class="wsgg_content">
+			<div class="wsgg_box">
+				<div class="wsgg_cx">
+					<div class="layui-form" >
+						<div class="layui-input-inline">
+							<input type="text" id="tree2" lay-filter="tree2" class="layui-input">
+						</div>
+						<div class="layui-input-inline">
+							<input type="text" id="arbitrationDocTitle" name="arbitrationDocTitle" placeholder="请输入案件名称" class="szajmc">
+						</div>
+						<div class="layui-input-inline">
+						</div>
+
+						<select id="arbitrationType" name="arbitrationType" lay-filter="aihao" >
+							<option value="" selected="">请选择争议类型</option>
+							<option value="1" >劳动争议</option>
+							<option value="2">人事争议</option>
+						</select>
+						<button class="layui-btn" lay-submit="" onclick="searchZcwsNotice();" lay-filter="formDemo"><i class="inco_xzykcx"></i>查询</button>
+						<div class="clear"></div>
+					</div>
+				</div>
+
+				<!--列表-->
+				<div class="list" id="zcwsListShow">
+					<ul>
+
+					</ul>
+				</div>
+				<!--分页-->
+				<div id="zcws_serviceList_page" class="pagefather"></div>
+				<!--分页 end-->
+				<!--列表 end-->
+				<div class="clear"></div>
+			</div>
+		</div>
+		<div class="clear"></div>
+		<!--行政许可详情 -->
+		<!--<div id="myModal" class="reveal-modal">
+        </div>-->
+	</div>
+
+	<!--仲裁文书公告-->
+	<div id="con_two_3" style="display: none" >
+		<div class="wsgg_content">
+			<div class="wsgg_box">
+				<div class="layui-tab layui-tab-brief" lay-filter="docDemoTabBrief">
+					<ul class="layui-tab-title">
+						<li class="layui-this">双公示目录</li>
+						<li>行政许可公示</li>
+						<li>行政处罚公示</li>
+						<li>权责清单</li>
+					</ul>
+					<div class="layui-tab-content" style="height: 100px;">
+						<div class="layui-tab-item layui-show">
+							<!-------------0428---------->
+							<ul class="Menubox11-0428">
+								<li id="five1" onclick="setTab2('five',1,14)"  class="Menuboxzx" ><span>行政许可</span></li>
+								<li id="five2" onclick="setTab2('five',2,14)" >行政处罚</li>
+							</ul>
+							<div class="clear"></div>
+							<!-------0428------->
+							<!--列表-->
+							<div class="Contentbox11-0428">
+								<div id="con_five_1" >
+
+									<div class="layui-form" style="display: none">
+										<div style="float:left">
+											<select id="xkAreaCity" name="xkAreaCity" lay-filter="aihao" >
+												<option value="" selected="">请选择地区</option>
+												<option value="320000" >江苏省</option>
+												<option value="329900" >江苏省本级</option>
+												<option value="320100">南京市</option>
+												<option value="320200">无锡市</option>
+												<option value="320300">徐州市</option>
+												<option value="320400">常州市</option>
+												<option value="320500">苏州市</option>
+												<option value="320600">南通市</option>
+												<option value="320700">连云港市</option>
+												<option value="320800">淮安市</option>
+												<option value="320900">盐城市</option>
+												<option value="321000">扬州市</option>
+												<option value="321100">镇江市</option>
+												<option value="321200">泰州市</option>
+												<option value="321300">宿迁市</option>
+											</select>
+										</div>
+										<button class="layui-btn" lay-submit="" onclick="searchXK();" lay-filter="formDemo" style="margin-left:0.05rem"><i class="inco_xzykcx"></i>查询</button>
+										<div class="clear"></div>
+									</div>
+
+									<div class="list" id="sgs_catalog_list_show_xk">
+
+									</div>
+								</div>
+								<div id="con_five_2"  style="display: none">
+									<div class="layui-form" style="display: none">
+										<div style="float:left">
+											<select id="cfAreaCity" name="cfAreaCity" lay-filter="aihao" >
+												<option value="" selected="">请选择地区</option>
+												<option value="320000" >江苏省</option>
+												<option value="329900" >江苏省本级</option>
+												<option value="320100">南京市</option>
+												<option value="320200">无锡市</option>
+												<option value="320300">徐州市</option>
+												<option value="320400">常州市</option>
+												<option value="320500">苏州市</option>
+												<option value="320600">南通市</option>
+												<option value="320700">连云港市</option>
+												<option value="320800">淮安市</option>
+												<option value="320900">盐城市</option>
+												<option value="321000">扬州市</option>
+												<option value="321100">镇江市</option>
+												<option value="321200">泰州市</option>
+												<option value="321300">宿迁市</option>
+											</select>
+										</div>
+										<button class="layui-btn" lay-submit="" onclick="searchCF();" lay-filter="formDemo" style="margin-left:0.05rem"><i class="inco_xzykcx"></i>查询</button>
+										<div class="clear"></div>
+									</div>
+									<div class="list" id="sgs_catalog_list_show_cf">
+
+									</div>
+								</div>
+
+								<!--列表 end-->
+								<!--分页-->
+								<div id="cata_serviceList_page" class="pagefather"></div>
+								<!--分页 end-->
+							</div>
+						</div>
+
+						<!-- 行政许可 -->
+						<div class="layui-tab-item">
+							<div class="xzxy_box_ts"><i class="inco_xzzyts"></i>如对公示内容有异议，请向我厅提出异议申请。我厅将认真核实，保证信息的准确性和有效性。电话：83276023</div>
+							<div class="wsgg_cx">
+								<div class="layui-form" >
+									<input type="text" class="search_input_text" placeholder="请输入行政相对人名称" id="xkXdrMc" style="width:1.67rem">
+
+									<div style="float:left;" style="width:1.5rem">
+										<select id="xkXdrLb"  style="width:1.5rem">
+											<option value="" selected="">请选择行政相对人类别</option>
+											<option value="1" >法人及非法人组织</option>
+											<option value="2" >自然人</option>
+											<option value="3">个体工商户</option>
+										</select>
+									</div>
+									<span style="margin-left:0.1rem">起止日期：</span>
+									<input type="text" name="date" id="xkJdqsRq" placeholder="行政许可决定起始日期" class="layui-input" style="width:1.5rem">
+									<i>-</i>
+									<input type="text" name="date" id="xkJdjzRq" placeholder="行政许可决定截止日期" class="layui-input" style="width:1.5rem">
+									<button class="layui-btn" lay-submit="" onclick="searchLicense();" lay-filter="formDemo"><i class="inco_xzykcx"></i>查询</button>
+									<div class="clear"></div>
+								</div>
+							</div>
+
+							<div class="xzxy_table" id="xzxk_list_show">
+							</div>
+							<!--分页-->
+							<div id="serviceList_page" class="pagefather"></div>
+							<!--分页 end-->
+						</div>
+
+						<!-- 行政处罚 -->
+						<div class="layui-tab-item">
+							<div class="xzxy_box_ts"><i class="inco_xzzyts"></i>如对公示内容有异议，请向我厅提出异议申请。我厅将认真核实，保证信息的准确性和有效性。电话：83276023</div>
+							<div class="wsgg_cx">
+								<div class="layui-form" >
+									<input type="text" class="search_input_text" placeholder="请输入行政相对人名称" id="cfXdrMc" style="width:1.67rem">
+
+									<div style="float:left;" style="width:1.6rem">
+										<select id="cfXdrLb" lay-filter="aihao" style="width:1.5rem">
+											<option value="" selected="">请选择行政相对人类别</option>
+											<option value="1" >法人及非法人组织</option>
+											<option value="2" >自然人</option>
+											<option value="3">个体工商户</option>
+										</select>
+									</div>
+									<span style="margin-left:0.1rem">起止日期：</span>
+									<input type="text" name="date" id="cfJdqsRq" placeholder="行政处罚决定起始日期" class="layui-input" style="width:1.5rem">
+									<i>-</i>
+									<input type="text" name="date" id="cfJdjzRq" placeholder="行政处罚决定截止日期" class="layui-input" style="width:1.5rem">
+									<button class="layui-btn" lay-submit="" onclick="searchPunish();" lay-filter="formDemo"><i class="inco_xzykcx"></i>查询</button>
+									<div class="clear"></div>
+								</div>
+							</div>
+
+							<div class="xzxy_table" id="punish_list_show">
+							</div>
+							<!--分页-->
+							<div id="punish_serviceList_page" class="pagefather"></div>
+							<!--分页 end-->
+						</div>
+
+						<div class="layui-tab-item">
+							<!--列表-->
+							<div class="list" id="qlqd_list_show">
+								<ul>
+									<li>
+										<a href="pages/doublePublic/20220602/P020220602000000000001.pdf" target="_blank" title="省政府办公厅关于印发江苏省行政权力事项清单管理办法的通知">
+											<span class='list_title'>省政府办公厅关于印发江苏省行政权力事项清单管理办法的通知</span>
+										</a><div class='clear'></div>
+									</li>
+<!--									<li>-->
+<!--										<a href="pages/doublePublic/20220602/P020220602000000000002.pdf" target="_blank" title="2021江苏省人力资源社会保障政务服务事项清单">-->
+<!--											<span class='list_title'>2021江苏省人力资源社会保障政务服务事项清单</span>-->
+<!--										</a><div class='clear'></div>-->
+<!--									</li>-->
+									<li>
+										<a href="pages/doublePublic/20220602/P020220602000000000003.pdf" target="_blank" title="江苏省人力资源社会保障厅“双公示”目录及行政权力编码">
+											<span class='list_title'>江苏省人力资源社会保障厅“双公示”目录及行政权力编码</span>
+										</a><div class='clear'></div>
+									</li>
+								</ul>
+							</div>
+							<!--列表 end-->
+
+						</div>
+
+						<div class="clear"></div>
+					</div>
+				</div>
+				<div class="clear"></div>
+			</div>
+		</div>
+
+	</div>
+	<!--仲裁文书公告 end-->
+
+	<div id="con_two_4" style="display: none" >
+		<!--劳动能力再次鉴定-->
+		<div class="zcgg_content">
+
+			<div class="zcgg_box">
+<!--
+				<button class="layui-btn wsgg-lishi" lay-submit="" onclick="searchLdnlzcjdOld();" lay-filter="formDemo"><i class="inco_lscx"></i>历史公告查询</button>
+-->
+
+
+				<!--列表-->
+				<div class="list" id="ldnlzcjdListShow" name="ldnlzcjdListShow">
+
+				</div>
+				<!--分页-->
+				<div id="ldnlzcjd_serviceList_page" class="pagefather"></div>
+				<!--分页 end-->
+				<!--列表 end-->
+				<div class="clear"></div>
+			</div>
+		</div>
+
+		<!--劳动能力再次鉴定 end-->
+	</div>
+
+	<div id="con_two_5" style="display: none" >
+
+	</div>
+	<div id="con_two_6" style="display: none;">
+		<div class="wsgg_content">
+			<div class="wsgg_box">
+				<div class="wsgg_cx">
+					<div class="layui-form" >
+						<div style="float:left">
+							<select id="aab301" name="areaCity" lay-filter="aihao" >
+								<option value="" selected="">请选择地区</option>
+								<option value="320000">江苏省</option>
+								<option value="329900">江苏省本级</option>
+								<option value="320100">南京市</option>
+								<option value="320200">无锡市</option>
+								<option value="320300">徐州市</option>
+								<option value="320400">常州市</option>
+								<option value="320500">苏州市</option>
+								<option value="320600">南通市</option>
+								<option value="320700">连云港市</option>
+								<option value="320800">淮安市</option>
+								<option value="320900">盐城市</option>
+								<option value="321000">扬州市</option>
+								<option value="321100">镇江市</option>
+								<option value="321200">泰州市</option>
+								<option value="321300">宿迁市</option>
+							</select>
+						</div>
+						<input type="text" id="age192" name="age192" placeholder="请输入标题">
+						<button class="layui-btn"  onclick="searchZcpsgsgg();"><i class="inco_xzykcx"></i>查询</button>
+						<div class="clear"></div>
+					</div>
+				</div>
+
+				<!--列表-->
+				<div class="list" id="zcpsgsggListShow" name="zcpsgsggListShow">
+					<!--列表 end-->
+
+				</div>
+				<!--分页-->
+				<div id="zcpsgsgg_serviceList_page" class="pagefather"></div>
+				<!--分页 end-->
+
+				<div class="clear"></div>
+			</div>
+		</div>
+	</div>
+
+	<!--人力资源业务备案公告 start-->
+	<div id="con_two_7" style="display: none" >
+		<div class="wsgg_content">
+			<div class="wsgg_box">
+				<div class="wsgg_cx">
+					<div class="layui-form" >
+						<div style="float:left;" >
+							<select id="rcrsrlzyCity1" name="rcrsrlzyCity1" lay-filter="aihao" >
+								<option value="" selected="">请选择地区</option>
+								<option value="320000" >江苏省</option>
+								<option value="329900" >江苏省本级</option>
+								<option value="320100">南京市</option>
+								<option value="320200">无锡市</option>
+								<option value="320300">徐州市</option>
+								<option value="320400">常州市</option>
+								<option value="320500">苏州市</option>
+								<option value="320600">南通市</option>
+								<option value="320700">连云港市</option>
+								<option value="320800">淮安市</option>
+								<option value="320900">盐城市</option>
+								<option value="321000">扬州市</option>
+								<option value="321100">镇江市</option>
+								<option value="321200">泰州市</option>
+								<option value="321300">宿迁市</option>
+							</select>
+						</div>
+						<button class="layui-btn" lay-submit="" onclick="searchRcrsrlzy();" lay-filter="formDemo"><i class="inco_xzykcx"></i>查询</button>
+						<div class="clear"></div>
+					</div>
+				</div>
+
+				<div class="xzxy_table" id="rcrsrlzy_list_show">
+				</div>
+				<!--分页-->
+				<div id="rcrsrlzyList_page" class="pagefather"></div>
+				<!--分页 end-->
+
+				<div class="clear"></div>
+			</div>
+		</div>
+
+	</div>
+	<!--人力资源业务备案公告 end-->
+
+	<!-- 苏州人才落户公示 -->
+	<div id="con_two_8" style="display: none" >
+		<!--劳动能力再次鉴定-->
+		<div class="zcgg_content">
+			<div style="height:.5rem;background-color:rgba(209,81,73,0.03);line-height:.5rem;color:#fe7474;margin-left:2.2rem;cursor:pointer" onclick="onRcLhJgLxfs();"><i class="inco_xzzyts"></i>为加强和规范事中事后监管，现将人才落户申请人员名单予以公示，公示期自公示之日起五个工作日，如有异议请联系各受理机构。[查看详情]</div>
+
+			<div class="zcgg_box">
+
+				<!--列表-->
+				<div class="list" id="rclhgsListShow" name="rclhgsListShow">
+
+				</div>
+				<!--列表 end-->
+				<div class="clear"></div>
+			</div>
+		</div>
+
+	</div>
+	<!-- 苏州人才落户公示 end-->
+	<!-- 工伤认定、劳动能力Start -->
+	<div id="con_two_9" style="min-height: 950px;">
+		<div class="gsrdldnl0228_content">
+			<div class="gsrdldnl0228_box">
+				<div class="layui-tab layui-tab-brief" lay-filter="docDemoTabBrief">
+					<ul class="layui-tab-title">
+						<li class="layui-this" onclick="searchSdgg('1')">工伤认定</li>
+						<li onclick="searchSdgg('2')">劳动能力鉴定</li>
+					</ul>
+					<div class="layui-tab-content" style="height: 100px;">
+						<div class="layui-tab-item layui-show">
+							<div class="gsrdldnl0228_cx">
+								<div class="layui-form" >
+									<div class="layui-input-inline">
+										<input type="text" id="gsrd_tree2" lay-filter="tree2" class="layui-input">
+									</div>
+									<div class="layui-input-inline">
+										<input type="text" id="gsjd_unitName" name="gsjd_unitName" placeholder="请输入单位全称">
+									</div>
+									<div class="layui-input-inline">
+										<input type="text" id="gsjd_name" name="gsjd_name" placeholder="请输入劳动者姓名">
+									</div>
+									<div class="layui-input-inline">
+										<button class="layui-btn" lay-submit="" lay-filter="formDemo" onclick="searchSdgg('1')"><i class="inco_xzykcx"></i>查询</button>
+									</div>
+
+									<div class="clear"></div>
+								</div>
+
+							</div>
+							<!--列表-->
+							<div class="list" id="gsrdListShow" name="gsrdListShow">
+
+							</div>
+							<!--列表 end-->
+							<!--分页-->
+							<div id="gsrd_serviceList_page" class="pagefather"></div>
+							<!--分页 end-->
+						</div>
+						<div class="layui-tab-item">
+							<div class="gsrdldnl0228_cx">
+								<div class="layui-form" >
+									<div class="layui-input-inline">
+										<input type="text" id="ldnljd_tree2" lay-filter="tree2" class="layui-input">
+									</div>
+									<div class="layui-input-inline">
+										<input type="text" id="ldnl_unitName" name="ldnl_unitName" placeholder="请输入单位全称">
+									</div>
+									<div class="layui-input-inline">
+										<input type="text" id="ldnl_name" name="ldnl_name" placeholder="请输入劳动者姓名">
+									</div>
+									<div class="layui-input-inline">
+										<button class="layui-btn" lay-submit="" lay-filter="formDemo" onclick="searchSdgg('2')"><i class="inco_xzykcx"></i>查询</button>
+									</div>
+									<div class="clear"></div>
+								</div>
+							</div>
+							<div class="list" id="ldnljdListShow" name="ldnljdListShow">
+							</div>
+							<!--分页-->
+							<div id="ldnljd_serviceList_page" class="pagefather"></div>
+							<!--分页 end-->
+						</div>
+						<div class="clear"></div>
+					</div>
+				</div>
+
+				<div class="clear"></div>
+			</div>
+
+
+
+
+		</div>
+	</div>
+	<!-- 工伤认定、劳动能力End -->
+
+	<!--农民工工资保证金情况公示-->
+	<div id="con_two_10" style="display: none">
+		<div class="wsgg_content">
+			<div class="wsgg_box">
+				<div class="wsgg_cx">
+					<div class="layui-form" >
+						<div style="float:left">
+							<select id="areaCity_Nmggz" name="areaCity" lay-filter="aihao" >
+								<option value="" selected="">请选择地区</option>
+								<option value="320100">南京市</option>
+								<option value="320200">无锡市</option>
+								<option value="320300">徐州市</option>
+								<option value="320400">常州市</option>
+								<option value="320500">苏州市</option>
+								<option value="320600">南通市</option>
+								<option value="320700">连云港市</option>
+								<option value="320800">淮安市</option>
+								<option value="320900">盐城市</option>
+								<option value="321000">扬州市</option>
+								<option value="321100">镇江市</option>
+								<option value="321200">泰州市</option>
+								<option value="321300">宿迁市</option>
+							</select>
+						</div>
+						<input type="text" id="nmggz_age192" name="age192" placeholder="请输入标题">
+						<button class="layui-btn"  onclick="searchNmggz();"><i class="inco_xzykcx"></i>查询</button>
+						<div class="clear"></div>
+					</div>
+				</div>
+
+				<!--列表-->
+				<div class="list" id="nmggzNoticeListShow" name="noticeListShow">
+					<!--列表 end-->
+
+				</div>
+				<!--分页-->
+				<div id="nmggz_notice_serviceList_page" class="pagefather"></div>
+				<!--分页 end-->
+
+				<div class="clear"></div>
+			</div>
+		</div>
+	</div>
+
+	<!--特殊工种提前退休人员公示-->
+	<div id="con_two_11" style="display: none">
+		<div class="wsgg_content">
+			<div class="wsgg_box">
+				<div class="wsgg_cx">
+					<div class="layui-form" >
+						<div style="float:left">
+							<select id="areaCity_tsgz" name="areaCity" lay-filter="aihao" >
+								<option value="" selected="">请选择地区</option>
+								<option value="329900">江苏省本级</option>
+								<option value="320100">南京市</option>
+								<option value="320200">无锡市</option>
+								<option value="320300">徐州市</option>
+								<option value="320400">常州市</option>
+								<option value="320500">苏州市</option>
+								<option value="320600">南通市</option>
+								<option value="320700">连云港市</option>
+								<option value="320800">淮安市</option>
+								<option value="320900">盐城市</option>
+								<option value="321000">扬州市</option>
+								<option value="321100">镇江市</option>
+								<option value="321200">泰州市</option>
+								<option value="321300">宿迁市</option>
+							</select>
+						</div>
+						<button class="layui-btn"  onclick="searchTsgz();"><i class="inco_xzykcx"></i>查询</button>
+						<div class="clear"></div>
+					</div>
+				</div>
+
+				<!--列表-->
+				<div class="list" id="tsgzNoticeListShow" name="noticeListShow">
+					<!--列表 end-->
+
+				</div>
+
+				<div class="clear"></div>
+			</div>
+		</div>
+	</div>
+
+	<!--病残津贴领取人员公示-->
+	<div id="con_two_12" style="display: none">
+		<div class="wsgg_content">
+			<div class="wsgg_box">
+				<div class="wsgg_cx">
+					<div class="layui-form" >
+						<div style="float:left">
+							<select id="areaCity_bcjt" name="areaCity" lay-filter="aihao" >
+								<option value="" selected="">请选择地区</option>
+								<option value="329900">江苏省本级</option>
+								<option value="320100">南京市</option>
+								<option value="320200">无锡市</option>
+								<option value="320300">徐州市</option>
+								<option value="320400">常州市</option>
+								<option value="320500">苏州市</option>
+								<option value="320600">南通市</option>
+								<option value="320700">连云港市</option>
+								<option value="320800">淮安市</option>
+								<option value="320900">盐城市</option>
+								<option value="321000">扬州市</option>
+								<option value="321100">镇江市</option>
+								<option value="321200">泰州市</option>
+								<option value="321300">宿迁市</option>
+							</select>
+						</div>
+						<button class="layui-btn"  onclick="searchBcjt();"><i class="inco_xzykcx"></i>查询</button>
+						<div class="clear"></div>
+					</div>
+				</div>
+
+				<!--列表-->
+				<div class="list" id="bcjtNoticeListShow" name="noticeListShow">
+					<!--列表 end-->
+
+				</div>
+
+				<div class="clear"></div>
+			</div>
+		</div>
+	</div>
+
+</div>
+
+<div class="clear"></div>
+
+<!--js-->
+<!--字体-->
+<script type="text/javascript" src="js/ydui.flexible.js"></script>
+<!--字体 end-->
+<!--tab-->
+<!--tab end-->
+<script type="text/javascript" src="js/jquery-3.5.0.min.js"></script>
+<script src="js/request.js"></script>
+<script type="text/javascript" src="js/pagination.min.js"></script>
+<script src="pages/doublePublic/layui/layui.all.js" type="text/javascript" charset="utf-8"></script>
+<script src="module/common.js"></script>
+
+<script type="text/javascript">
+	var areaDataList = "";
+	var areaData = "";
+	layui.use(['treeSelect', 'form', 'layer'], function() {
+		var treeSelect= layui.treeSelect,
+				form = layui.form,
+				$ = layui.jquery,
+				layer = layui.layer;
+
+		treeSelect.render({
+			// 选择器
+			elem: '#tree2',
+			// 数据
+			data: 'pages/doublePublic/data/area.json',
+			// 异步加载方式：get/post，默认get
+			type: 'get',
+			// 占位符
+			placeholder: '请选择地区',
+			// 是否开启搜索功能：true/false，默认false
+			search: true,
+			style: {
+				folder: {
+					enable: false
+				},
+				line: {
+					enable: true
+				}
+			},
+			// 点击回调
+			click: function(d){
+
+			},
+			// 加载完成后的回调函数
+			success: function (d) {
+
+			}
+		});
+	});
+
+	layui.use(['treeSelect', 'form', 'layer'], function() {
+		var treeSelect= layui.treeSelect,
+				form = layui.form,
+				$ = layui.jquery,
+				layer = layui.layer;
+
+		treeSelect.render({
+			// 选择器
+			elem: '#gsrd_tree2',
+			// 数据
+			data: 'pages/doublePublic/data/area.json',
+			// 异步加载方式：get/post，默认get
+			type: 'get',
+			// 占位符
+			placeholder: '请选择地区',
+			// 是否开启搜索功能：true/false，默认false
+			search: true,
+			style: {
+				folder: {
+					enable: false
+				},
+				line: {
+					enable: true
+				}
+			},
+			// 点击回调
+			click: function(d){
+
+			},
+			// 加载完成后的回调函数
+			success: function (d) {
+
+			}
+		});
+	});
+
+	layui.use(['treeSelect', 'form', 'layer'], function() {
+		var treeSelect= layui.treeSelect,
+				form = layui.form,
+				$ = layui.jquery,
+				layer = layui.layer;
+
+		treeSelect.render({
+			// 选择器
+			elem: '#ldnljd_tree2',
+			// 数据
+			data: 'pages/doublePublic/data/area.json',
+			// 异步加载方式：get/post，默认get
+			type: 'get',
+			// 占位符
+			placeholder: '请选择地区',
+			// 是否开启搜索功能：true/false，默认false
+			search: true,
+			style: {
+				folder: {
+					enable: false
+				},
+				line: {
+					enable: true
+				}
+			},
+			// 点击回调
+			click: function(d){
+
+			},
+			// 加载完成后的回调函数
+			success: function (d) {
+
+			}
+		});
+	});
+
+	/*行政许可公示Start*/
+	var page = 1;
+	var limit = 10;
+	var cataFormData = new Object;
+	cataFormData.page = page;
+	cataFormData.limit = limit;
+	var formdata = new Object;
+	formdata.page = page;
+	formdata.limit = limit;
+	var punishFormData = new Object;
+	punishFormData.page = page;
+	punishFormData.limit = limit;
+
+	var zcggFormData = new Object;
+	zcggFormData.page = page;
+	zcggFormData.limit = limit;
+
+	var zzwsformData = new Object;
+	zzwsformData.page = page;
+	zzwsformData.limit = limit;
+
+	var ldnlzcjdFormData = new Object;
+	ldnlzcjdFormData.page = page;
+	ldnlzcjdFormData.limit = limit;
+	var ldnlzcjdDetailFormData = new Object;
+
+	var zcwsdowndocForm = new Object;
+
+	/*职称评审公示公告*/
+	var zcpsgsggFormData = new Object;
+	zcpsgsggFormData.currentPage = page;
+	zcpsgsggFormData.pageSize = limit;
+
+	/*人力资源业务备案公告*/
+	var rsrcrlzyFormData = new Object;
+	rsrcrlzyFormData.currentPage = page;
+	rsrcrlzyFormData.pageSize = limit;
+
+	/*人才落户公示 */
+	var rclhgsFormData = new Object;
+
+	/*人才落户公示详情*/
+	var rclhgsDetailFormData = new Object;
+
+	/*送达公告-工伤认定查询*/
+	var sdgg_gsrdFormData = new Object;
+	sdgg_gsrdFormData.pageNum = page;
+	sdgg_gsrdFormData.pageSize = limit;
+	/*送达公告-劳动能力鉴定*/
+	var sdgg_ldnljdFormData = new Object;
+	sdgg_ldnljdFormData.pageNum = page;
+	sdgg_ldnljdFormData.pageSize = limit;
+
+	/*送达公告详情查询*/
+	var sdggDetailFormData = new Object;
+
+	/*农民工工资*/
+	var nmggzFormData = new Object;
+	nmggzFormData.currentPage = page;
+	nmggzFormData.pageSize = limit;
+
+	/*第一种形式 第二种形式 更换显示样式*/
+	function setTab(cursel){
+		try{
+			getCity();
+			var gloabArea = GLOAB_AREACODE;
+			var two3 = document.getElementById("two3");
+			//行政许可/行政处罚 地址频道不是省本级不展示
+			if('329900' != gloabArea) {
+				two3.style.display="none";
+			} else {
+				two3.style.display="block";
+			}
+			//人才落户公示， 地址频道不是苏州不展示
+			/*var two8 = document.getElementById("two8");
+			if('320500' != gloabArea) {
+				two8.style.display="none";
+			} else {
+				two8.style.display="block";
+			}*/
+
+			if('329900' != gloabArea) {
+				two3.style.display="none";
+			} else {
+				two3.style.display="block";
+			}
+
+			if(cursel != 5 ){
+				for(i=1;i<=12;i++){
+					var menu=document.getElementById("two"+i);
+					var con=document.getElementById("con_two_"+i);
+					menu.className=i==cursel?"hover":"";
+					con.style.display=i==cursel?"block":"none";
+				}
+			}
+		}catch(err){
+		}
+		if(cursel == 1) {
+			searchZcgg(); //仲裁公告
+		}
+		if(cursel == 2) {
+			//onAreaList();
+			searchZcwsNotice(); //仲裁文书公告
+		}
+		if(cursel == 3){
+			searchLicense(); //双公示许可
+			searchPunish(); //双公示处罚
+		}
+		if(cursel == 4){
+			searchLdnlzcjd(); //劳动能力再次鉴定
+		}
+		if(cursel == 6){
+			searchZcpsgsgg(); //职称评审公示公告
+		}
+		if(cursel == 5){ //招考招聘公告
+			window.open("http://jshrss.jiangsu.gov.cn/col/col80382/index.html");
+		}
+		if(cursel == 7) {
+			searchRcrsrlzy(); //人力资源业务备案公告
+		}
+		if(cursel == 8) {
+			searchRclhgs(); //人才落户公示
+		}
+		if(cursel == 9) {
+			//onAreaList();
+			searchSdgg("1"); //送达公告
+		}
+		if(cursel == 10) {
+			//onAreaList();
+			searchNmggz(); //农民工工资
+		}
+		if(cursel == 11) {
+			searchTsgz();
+		}
+		if(cursel == 12) {
+			searchBcjt();
+		}
+	}
+
+	$(function(){
+		var type = geturl("params");
+		if(type != null && type != null && type != undefined && type != "undefined"){
+			setTab(type);
+		}else{
+			setTab(1);
+		}
+
+		//searchLicense(); //双公示许可
+		//searchPunish(); //双公示处罚
+		//searchZcgg(); //仲裁公告
+		//searchZcwsNotice(); //仲裁文书公告
+		//searchLdnlzcjd(); //劳动能力再次鉴定
+
+		//searchZcpsgsgg(); //职称评审公示公告
+
+		searchXK(); //行政许可目录
+		searchCF(); //行政处罚目录
+		//searchRcrsrlzy(); //人力资源业务备案公告
+		//changeScrollTop();
+	});
+
+	/*劳动能力再次鉴定*/
+	function searchLdnlzcjd(){
+		getLdnlzcjdServiceList();
+	}
+
+	function getLdnlzcjdServiceList(){
+		ldnlzcjdListRequest(ldnlzcjdFormData, showLdnlzcjdServiceList);
+	}
+
+	function formatDate(pubDate){
+		return pubDate.substr(0, 4) + '-' + pubDate.substr(4, 2) + '-' + pubDate.substr(6, 2) + ' ' + pubDate.substr(8, 2) + ':' + pubDate.substr(10, 2) + ':' + pubDate.substr(12, 2);
+	}
+
+	function formatSimpleDate(pubDate){
+		return pubDate.substr(0, 4) + '-' + pubDate.substr(4, 2) + '-' + pubDate.substr(6, 2);
+	}
+
+	function showLdnlzcjdServiceList(data){
+		$("#ldnlzcjdListShow").empty();
+		var page = data.map.data;
+		if(page.nticePushTitleDTOList !=null && page.nticePushTitleDTOList.length >0){
+			var html = "<ul>";
+			$.each(page.nticePushTitleDTOList, function(k, v){
+				html += "<li><a href=\"javascript:void(0)\" onclick=\"onDetail('"+v.no+"','"+v.title+"');\"><span class='list_title'>";
+				html += v.title+"("+formatSimpleDate(v.pubDate)+")</span></a><div class='clear'></div></li>";
+			});
+			html += "</ul>";
+			$("#ldnlzcjdListShow").append(html);
+			if(page.pageNum == 1){
+				$("#ldnlzcjd_serviceList_page").empty();
+				var totalPage = parseInt(page.totalCount/page.pageSize);
+				ldnlzcjdShowPage(page.totalCount%page.pageSize > 0?(totalPage + 1):totalPage, page.totalCount);
+			}
+		} else {
+			$("#ldnlzcjdListShow").append("<div class='zcgg_zwsj'><img src='pages/doublePublic/images/img_zwsj.png'/><div>近7日无公告</div></div>");
+			$("#ldnlzcjd_serviceList_page").empty();
+		}
+	}
+
+	function onDetail(no,ldnlzcjdTitle){
+		ldnlzcjdDetailFormData.no = no;
+		ldnlzcjdDetailFormData.ldnlzcjdTitle = ldnlzcjdTitle;
+		getDetailServiceList();
+	}
+
+	function getDetailServiceList(){
+		ldnlzcjdDetailRequest(ldnlzcjdDetailFormData, showLdnlzcjdDetailServiceList);
+	}
+
+	function showLdnlzcjdDetailServiceList(data){
+		var detailData = data.map.data;
+		var index = null;
+		//弹出即全屏
+
+		var w = ($(window).width() * 0.8);
+		var h = ($(window).height() - 250);
+		parent.layer.open({
+			resize: false,
+			maxmin:false,
+			moveOut:true,
+			title: '公告',
+			shadeClose: true,
+			area: [w + 'px', h + 'px'],
+			btn:['关闭'],
+			type: 2,
+			content: 'pages/doublePublic/ldnlzcjdDetail.html',
+			success: function (layero, index) {
+				var body = parent.layer.getChildFrame('body', index);
+
+				body.find('#title').append(ldnlzcjdDetailFormData.ldnlzcjdTitle);
+				body.find('#pubDate').append("发布日期："+formatSimpleDate(detailData.pubDate));
+				body.find('#subject').append("<span class=\"bt\">科目：</span>").append(detailData.subject);
+				body.find('#jdDate').append("<span class=\"bt\">鉴定时间：</span>").append(formatDate(detailData.jdDate));
+				body.find("#address").append("<span class=\"bt\">地点：</span>").append(detailData.address);
+				body.find("#demand").append("<span class=\"bt\">要求：</span>").append(detailData.demand);
+				body.find("#matters").append("<span class=\"bt\">注意事项：</span>").append(detailData.matters);
+
+				if(detailData.nticePushDetailedDTOList !=null && detailData.nticePushDetailedDTOList.length >0){
+					var html = "<tr><th width=\"60%\">单位名称</th><th width=\"40%\">职工姓名 </th></tr>";
+					$.each(detailData.nticePushDetailedDTOList, function(k, v){
+
+						html += "<tr><td>"+v.companyName+"</td><td>"+v.employeeName+"</td></tr>";
+					});
+					body.find('#companyList').append(html);
+				}
+			}
+		});
+	}
+
+	/* 行政许可点击搜索分页 */
+	function searchLicense() {
+		formdata.xkXdrMc = $("#xkXdrMc").val();	//行政相对人名称
+		formdata.xkXdrLb = $("#xkXdrLb").val();	//项目名称
+		formdata.xkJdqsRq = $("#xkJdqsRq").val();	//起始日期
+		formdata.xkJdjzRq = $("#xkJdjzRq").val();	//截止日期
+		if(formdata.xkJdqsRq != null && formdata.xkJdqsRq != ""){
+			formdata.xkJdqsRq = formdata.xkJdqsRq.replaceAll("-", "")
+		}
+		if(formdata.xkJdjzRq != null && formdata.xkJdjzRq != ""){
+			formdata.xkJdjzRq = formdata.xkJdjzRq.replaceAll("-", "")
+		}
+		getCity();
+		formdata.xzqh = GLOAB_AREACODE;
+		formdata.page = 1;
+		getServiceList();
+	}
+
+	/*行政处罚点击搜索*/
+	function searchPunish(){
+		punishFormData.cfXdrMc = $("#cfXdrMc").val();	//行政相对人名称
+		punishFormData.cfXdrLb = $("#cfXdrLb").val();	//处罚案件名称
+		punishFormData.cfJdqsRq = $("#cfJdqsRq").val();	//处罚生效期起
+		punishFormData.cfJdjzRq = $("#cfJdjzRq").val();	//处罚生效期止
+
+		if(formdata.cfJdqsRq != null && formdata.cfJdqsRq != ""){
+			formdata.cfJdqsRq = formdata.cfJdqsRq.replaceAll("-", "")
+		}
+		if(formdata.cfJdjzRq != null && formdata.cfJdjzRq != ""){
+			formdata.cfJdjzRq = formdata.cfJdjzRq.replaceAll("-", "")
+		}
+		getCity();
+		punishFormData.xzqh = GLOAB_AREACODE;
+		punishFormData.page = 1;
+		getPunishServiceList();
+	}
+
+	/*仲裁公告*/
+	function searchZcgg(){
+		zcggFormData.page = 1;
+		var arbitrationName = $("#arbitrationName").val();
+		zcggFormData.arbitrationName = arbitrationName;
+		var arbitrationContent = $("#arbitrationContent").val();
+		zcggFormData.arbitrationContent = arbitrationContent;
+
+
+		var areacode = $("#areaCity").val();
+		if(areacode!=null && areacode!="") {
+			zcggFormData.areaCode = areacode;
+		}else{
+			getCity();
+			if(GLOAB_AREACODE =='329900') {
+				zcggFormData.areaCode="320000";
+			} else {
+				zcggFormData.areaCode = GLOAB_AREACODE;
+			}
+			$("#areaCity").val(zcggFormData.areaCode);
+			var form = layui.form;//高版本建议把括号去掉，有的低版本，需要加()
+			form.render('select');
+		}
+		getZcggServiceList();
+	}
+
+	/*仲裁文书公告*/
+	function searchZcwsNotice(){
+		zzwsformData.page = 1;
+		var arbitrationDocTitle = $("#arbitrationDocTitle").val();
+		zzwsformData.arbitrationDocTitle = arbitrationDocTitle;
+
+		var arbitrationType = $("#arbitrationType").val();
+		zzwsformData.arbitrationType = arbitrationType;
+
+		var areacode = $("#tree2").val();
+		if(areacode!=null && areacode!="") {
+			zzwsformData.areaCode = areacode;
+		}else{
+			zzwsformData.areaCode="";
+		}
+		getZcwsServiceList();
+	}
+
+	function searchLdnlzcjdOld(){
+		window.open("pages/doublePublic/ldnlzcjdListOld.html");
+	}
+
+	function getZcwsServiceList(){
+		arbitrationRequest(zzwsformData, showZcwsServiceList);
+	}
+
+	function showZcwsServiceList(data){
+		$("#zcwsListShow").empty();
+		var page = data.map.result;
+		if(page.rows !=null && page.rows.length >0){
+			var html = "<ul>";
+			$.each(page.rows, function(k, v){
+				html += "<li><a href=\"javascript:void(0)\" onclick=\"onShowZcwsPdf('"+v.businessNo+"','" + v.materialCode + "');\"><span class=\"list_title\">"+v.arbitrationDocTitle+"</span></a><div class=\"clear\"></div></li>";
+			});
+			html += "</ul>";
+			$("#zcwsListShow").append(html);
+			if(page.start == 1){
+				$("#zcws_serviceList_page").empty();
+				var totalPage = parseInt(page.total/page.limit);
+				zcwsShowPage(page.total%page.limit > 0?(totalPage + 1):totalPage, page.total);
+			}
+		} else {
+
+			$("#zcwsListShow").append("<div class=\"zcgg_zwsj\"><img src=\"pages/doublePublic/images/img_zwsj.png\"/><div>无公告内容</div></div>");
+
+			$("#zcws_serviceList_page").empty();
+		}
+	}
+
+	function onShowZcwsPdf(businessNo,matericalCode){
+			var w = ($(window).width() * 0.8);
+			var h = ($(window).height()>1200?850: ($(window).height()- 350));
+			parent.layer.open({
+				resize: false,
+				maxmin:false,
+				moveOut:true,
+				title: '公告',
+				shadeClose: true,
+				area: [w + 'px', h + 'px'],
+				btn:['关闭'],
+				type: 2,
+				content: 'pages/doublePublic/zcwsPdfShow.html',
+				success: function (layero, index) {
+					var iframeWin = parent.window["layui-layer-iframe" + index];
+					iframeWin.previewPdf(businessNo,matericalCode);
+				}
+			});
+	}
+
+	function onZcwsDownDoc(businessNo,matericalCode){
+		/*attachForm.attachmentId = attachmentId;
+		attachForm.materialCode = materialCode;*/
+		zcwsdowndocForm.businessNo = businessNo;
+		zcwsdowndocForm.matericalCode = matericalCode;
+		arbitrationDownRequest(zcwsdowndocForm);
+	}
+
+	function zcwsShowPage(totalPage, totalSize){
+		$("#zcws_serviceList_page").whjPaging({
+			totalPage: totalPage,
+			totalSize: totalSize,
+			callBack: function (currPage, pageSize) {
+				zzwsformData.page = currPage;
+				getZcwsServiceList();
+			}
+		});
+	}
+
+	function ldnlzcjdShowPage(totalPage, totalSize){
+		$("#ldnlzcjd_serviceList_page").whjPaging({
+			totalPage: totalPage,
+			totalSize: totalSize,
+			callBack: function (currPage, pageSize) {
+				ldnlzcjdFormData.pageNum = currPage;
+				getLdnlzcjdServiceList();
+			}
+		});
+	}
+
+	function getZcggServiceList(){
+		noticeRequest(zcggFormData, showZcggServiceList);
+	}
+
+	/*职称评审公示公告*/
+	function getZcpsServiceList(){
+		zcpsgsggRequest(zcpsgsggFormData, showZcpsggServiceList);
+	}
+
+	/*人才落户公示*/
+	function getRclhgsServiceList() {
+		rclhgsRequest(rclhgsFormData, showZclhgsServiceList);
+	}
+
+	function showZcggServiceList(data){
+		var dataMap = {};
+		$("#noticeListShow").empty();
+		var page = data.map.result;
+		if(page.rows !=null && page.rows.length >0){
+			var html = "<ul>";
+			$.each(page.rows, function(k, v){
+				dataMap[v.arbitrationNo] = v;
+				var areaCodeText = "";
+				if(v.areaCodeText != null && v.areaCodeText !="" && v.areaCodeText !="null"){
+					areaCodeText = "["+v.areaCodeText+"]";
+				}
+				html += "<li><a onclick=\"onZcggDetail('"+v.arbitrationNo+"');\"><span class='list_cs'>"+areaCodeText+"</span><span class='list_title'>";
+				html += v.arbitrationTitle+"</span><span class='list-time'>"+v.pubTime+"</span></a><div class='clear'></div></li>";
+			});
+			html += "</ul>";
+			$("#noticeListShow").append(html);
+			if(page.start == 1){
+				$("#notice_serviceList_page").empty();
+				var totalPage = parseInt(page.total/page.limit);
+				zcggShowPage(page.total%page.limit > 0?(totalPage + 1):totalPage, page.total);
+			}
+		} else {
+			$("#noticeListShow").append("<div class=\"zcgg_zwsj\"><img src=\"pages/doublePublic/images/img_zwsj.png\"/><div>近7日无公告</div></div>");
+			$("#notice_serviceList_page").empty();
+		}
+		$("#noticeListShow").data(dataMap);
+	}
+
+	/*职称评审公示公告*/
+	function showZcpsggServiceList(data){
+		var dataMap = {};
+		$("#zcpsgsggListShow").empty();
+		var page = data.map.data;
+		if(page.records !=null && page.records.length >0){
+			var html = "<ul>";
+			$.each(page.records, function(k, v){
+				dataMap[v.noticeId] = v;
+				//var areaCodeText = v.aab301;
+				/*if(v.areaCodeText != null && v.areaCodeText !="" && v.areaCodeText !="null"){
+					areaCodeText = "["+v.areaCodeText+"]";
+				}*/
+
+				html += "<li><a onclick=\"onZcpsgsggDetail('"+v.noticeId+"');\"><span class='list_cs'>["+v.aab301+"]</span><span class='list_title'>";
+				html += v.title+"</span><span class='list-time'>"+v.releaseDate+"</span></a><div class='clear'></div></li>";
+			});
+			html += "</ul>";
+			$("#zcpsgsggListShow").append(html);
+			if(page.current == 1){
+				$("#zcpsgsgg_serviceList_page").empty();
+				var totalPage = parseInt(page.total/page.size);
+				zcpsgsggShowPage(page.total%page.size > 0?(totalPage + 1):totalPage, page.total);
+			}
+		} else {
+			$("#zcpsgsggListShow").append("<div class=\"zcgg_zwsj\"><img src=\"pages/doublePublic/images/img_zwsj.png\"/><div>近7日无公告</div></div>");
+			$("#zcpsgsgg_serviceList_page").empty();
+		}
+		$("#zcpsgsggListShow").data(dataMap);
+	}
+
+	/*人才落户公示*/
+	function showZclhgsServiceList(data){
+		$("#rclhgsListShow").empty();
+		var page = data;
+		if(page.map.data !=null && page.map.data.length >0){
+			var html = "<ul>";
+			$.each(page.map.data, function(k, v){
+				//var lx = v.lx==0?'单位':"个人";
+				html += "<li><a onclick=\"onRclhgsDetail('"+v.gsmc+"','"+v.gsrq+"','"+v.lx+"');\"><span class='list_title'>"+v.gsmc+"</span></a><div class='clear'></div></li>";
+			});
+			html += "</ul>";
+			$("#rclhgsListShow").append(html);
+		} else {
+			$("#rclhgsListShow").append("<div class=\"zcgg_zwsj\"><img src=\"pages/doublePublic/images/img_zwsj.png\"/><div>近7日无公告</div></div>");
+		}
+	}
+
+	function zcggShowPage(totalPage, totalSize){
+		$("#notice_serviceList_page").whjPaging({
+			totalPage: totalPage,
+			totalSize: totalSize,
+			callBack: function (currPage, pageSize) {
+				zcggFormData.page = currPage;
+				getZcggServiceList();
+			}
+		});
+	}
+
+	/*职称评审公示公告*/
+	function zcpsgsggShowPage(totalPage, totalSize){
+		$("#zcpsgsgg_serviceList_page").whjPaging({
+			totalPage: totalPage,
+			totalSize: totalSize,
+			callBack: function (currPage, pageSize) {
+				zcpsgsggFormData.currentPage = currPage;
+				getZcpsServiceList();
+			}
+		});
+	}
+
+	function onRcLhJgLxfs(){
+		var w = ($(window).width() * 0.8);
+		var h = ($(window).height() - 250);
+		parent.layer.open({
+			resize: false,
+			maxmin:false,
+			moveOut:true,
+			title: '公告',
+			shadeClose: true,
+			area: [w + 'px', h + 'px'],
+			btn:['关闭'],
+			type: 2,
+			content: 'pages/doublePublic/rclhgJGLXFX.html',
+			success: function (layero, index) {
+
+			}
+		});
+	}
+
+	function onZcggDetail(arbitrationId){
+		var w = ($(window).width() * 0.8);
+		var h = ($(window).height() - 250);
+		parent.layer.open({
+			resize: false,
+			maxmin:false,
+			moveOut:true,
+			title: '公告',
+			shadeClose: true,
+			area: [w + 'px', h + 'px'],
+			btn:['关闭'],
+			type: 2,
+			content: 'pages/doublePublic/zcggDetail.html',
+			success: function (layero, index) {
+				var body = parent.layer.getChildFrame('body', 0);
+				var data = ($("#noticeListShow").data())[arbitrationId];
+				body.find('#arbitrationTitle').append(data.arbitrationTitle);
+				body.find('#arbitrationContent').append(data.arbitrationContent);
+				body.find('#pubTime').append("发布日期："+data.pubTime);
+				body.find('#source').append("来源："+data.source);
+			}
+		});
+	}
+
+	/*职称评审公示公告*/
+	function onZcpsgsggDetail(noticeId){
+		var w = ($(window).width() * 0.8);
+		var h = ($(window).height() - 250);
+		parent.layer.open({
+			resize: false,
+			maxmin:false,
+			moveOut:true,
+			title: '公告',
+			shadeClose: true,
+			area: [w + 'px', h + 'px'],
+			btn:['关闭'],
+			type: 2,
+			content: 'pages/doublePublic/zcpsgsggDetail.html',
+			success: function (layero, index) {
+				var body = parent.layer.getChildFrame('body', 0);
+				var data = ($("#zcpsgsggListShow").data())[noticeId];
+				body.find('#age192').append(data.title);
+				body.find('#age195').append(data.content);
+				body.find('#gsrq').append("发布日期："+data.releaseDate);
+				body.find('#bge2xa').append("来源："+data.agencyName);
+				body.find('#attachments').append("<a href='javascript:void(0);' onclick=\"onAttachDetail('"+data.noticeId+"');\">下载附件："+data.fileName+"</a>");
+
+			}
+		});
+	}
+
+	/*人才落户公示详情*/
+	function onRclhgsDetail(gsmc, gsrq, lx){
+		var gloabArea = GLOAB_AREACODE;
+		rclhgsDetailFormData.aab301 = '320500';
+		rclhgsDetailFormData.gsrq = gsrq;
+		rclhgsDetailFormData.lx = lx;
+		rclhgsDetailFormData.gsmc = gsmc;
+
+		rclhgsDetailRequest(rclhgsDetailFormData, showRclhgsDetailServiceList);
+	}
+
+	/*人才落户公示详情页面展示*/
+	function showRclhgsDetailServiceList(data){
+		var detailData = data.map.data;
+		if(detailData.length >0) {
+			var index = null;
+			//弹出即全屏
+
+			var w = ($(window).width() * 0.8);
+			var h = ($(window).height() - 250);
+			parent.layer.open({
+				resize: false,
+				maxmin:false,
+				moveOut:true,
+				title: '公示',
+				shadeClose: true,
+				area: [w + 'px', h + 'px'],
+				btn:['关闭'],
+				type: 2,
+				content: 'pages/doublePublic/rclhgsDetail.html',
+				success: function (layero, index) {
+					console.log(detailData);
+					var body = parent.layer.getChildFrame('body', index);
+					body.find('#rclhgsList').empty();//清空表格
+					body.find('#gsmc').append(rclhgsDetailFormData.gsmc);
+					body.find('#gsrq').append(rclhgsDetailFormData.gsrq);
+					body.find('#lx').append(rclhgsDetailFormData.lx);
+					//body.find('#gsrq').append("公示日期："+rclhgsDetailFormData.gsrq);
+					//单位
+					if("0" == rclhgsDetailFormData.lx) {
+						var html = "<tr><th width=\"3%\">序号</th><th width=\"10%\">姓名</th><th width=\"10%\">身份证号</th><th width=\"10%\">统筹区</th><th width=\"10%\">申请单位</th><th width=\"10%\">申报类型</th><th width=\"10%\">申报条件</th></tr>";
+						$.each(detailData, function(k, v){
+							html += "<tr><td>"+v.xh+"</td><td>"+v.xm+"</td><td>"+v.sfzhm+"</td><td>"+v.tcq+"</td><td>"+v.sqdw+"</td><td>"+v.sblx+"</td><td>"+v.sbtj+"</td></tr>";
+						});
+					} else {
+						//个人
+						var html = "<tr><th width=\"3%\">序号</th><th width=\"10%\">姓名</th><th width=\"10%\">身份证号</th><th width=\"10%\">统筹区</th><th width=\"10%\">人员类型</th><th width=\"10%\">所在单位</th><th width=\"10%\">申报条件</th></tr>";
+						$.each(detailData, function(k, v){
+							html += "<tr><td>"+v.xh+"</td><td>"+v.xm+"</td><td>"+v.sfzhm+"</td><td>"+v.tcq+"</td><td>"+v.rylx+"</td><td>"+v.szdw+"</td><td>"+v.sbtj+"</td></tr>";
+						});
+					}
+					body.find('#rclhgsList').append(html);
+				}
+			});
+		} else {
+			layer.alert("暂无详情信息！");
+		}
+	}
+
+	/*行政许可列表查询*/
+	function showServiceList(data){
+		var dataMap = {};
+		$("#xzxk_list_show").empty();
+		let records = data.map.data.record;
+		let pages = data.map.data.page;
+		if(records != null && records.length >0){
+			var html = "<table><tbody><tr><th>行政相对人名称</th><th style='text-align:center'>双公示事项</th><th style='text-align:center'>许可决定日期</th></tr>";
+			$.each(records, function(k, v){
+				dataMap[v.xkWsh] = v;
+				html += "<tr><td><a class=\"big-link blue\" onclick=\"doLicenseDetail('"+v.xkWsh+"')\" >"+v.xkXdrMc+"</a></td>";
+				html += "<td style='text-align:center'>"+isNull(v.xkSgssx)+"</td>";
+				html += "<td style='text-align:center'>"+isNull(v.xkJdrq)+"</td>";
+				html += "</tr>";
+			});
+			html += "</tbody></table>";
+			$("#xzxk_list_show").append(html);
+			$("#xzxk_list_show").append("<div class='clear'></div>");
+			if(pages.current == 1){
+				$("#serviceList_page").empty();
+				var totalPage = parseInt(pages.total/pages.size);
+				showPage(pages.total%pages.size > 0?(totalPage + 1):totalPage, pages.total);
+			}
+		}else{
+			var html = "<table><tbody><tr><th>行政相对人名称</th><th style='text-align:center'>双公示事项</th><th>许可决定日期</th></tr><tr><td colspan='3'><div class=\"zcgg_zwsj\"><img src=\"pages/doublePublic/images/img_zwsj.png\"/><div>近7日无公告</div></div></td></tr></tbody></table>";
+			$("#xzxk_list_show").append(html);
+			$("#serviceList_page").empty();
+		}
+		$("#xzxk_list_show").data(dataMap);
+	}
+
+	/*行政处罚列表查询*/
+	function showPunishServiceList(data){
+		var dataMap = {};
+		$("#punish_list_show").empty();
+		let records = data.map.data.record;
+		let pages = data.map.data.page;
+		if(records != null && records.length > 0){
+			var html = "<table><tbody><tr><th>行政相对人名称</th><th style='text-align:center'>双公示事项</th><th style='text-align:center'>处罚决定日期</th></tr>";
+			$.each(records, function(k, v){
+				dataMap[v.cfWsh] = v;
+				html += "<tr><td><a class=\"big-link blue\" onclick=\"doPunishDetail('"+v.cfWsh+"')\" data-reveal-id=\"myModal\" >"+v.cfXdrMc+"</a></td>";
+				html += "<td style='text-align:center'>"+isNull(v.cfSgssx)+"</td>";
+				html += "<td style='text-align:center'>"+isNull(v.cfJdrq)+"</td>";
+				html += "</tr>";
+			});
+			html += "</tbody></table>";
+			$("#punish_list_show").append(html);
+			$("#punish_list_show").append("<div class='clear'></div>");
+			if(pages.current == 1){
+				$("#punish_serviceList_page").empty();
+				var totalPage = parseInt(pages.total/pages.size);
+				punishShowpage(pages.total%pages.size > 0?(totalPage + 1):totalPage, pages.total);
+			}
+		}else{
+			var html = "<table><tbody><tr><th>行政相对人名称</th><th>双公示事项</th><th>处罚决定日期</th></tr><tr><td colspan='3'><div class=\"zcgg_zwsj\"><img src=\"pages/doublePublic/images/img_zwsj.png\"/><div>近7日无公告</div></div></td></tr></tbody></table>";
+			$("#punish_list_show").append(html);
+			$("#punish_serviceList_page").empty();
+		}
+		$("#punish_list_show").data(dataMap);
+	}
+
+	/*行政许可详情页*/
+	function doLicenseDetail(alpId){
+		var w = ($(window).width() * 0.5);
+		var h = ($(window).height() - 350);
+		let layIndex = parent.layer.open({
+			resize: false,
+			maxmin:false,
+			moveOut:true,
+			title: '公示',
+			shadeClose: true,
+			area: [w + 'px', h + 'px'],
+			btn:['异议申请', '关闭'],
+			type: 2,
+			content: 'pages/doublePublic/xzxkDetail.html',
+			success: function (layero, index) {
+				var body = parent.layer.getChildFrame('body', 0);
+				var data = ($("#xzxk_list_show").data())[alpId];
+				body.find('#xkXdrMc').append(isNull(data.xkXdrMc));
+				body.find('#xkXdrLb').append(isNull(data.xkXdrLb));
+				body.find('#xkXdrShxym').append(isNull(data.xkXdrShxym));
+				body.find('#xkXkws').append(isNull(data.xkXkws));
+				body.find('#xkWsh').append(isNull(data.xkWsh));
+				body.find('#xkXklb').append(isNull(data.xkXklb));
+				body.find('#xkXkzs').append(isNull(data.xkXkzs));
+				body.find('#xkXkbh').append(isNull(data.xkXkbh));
+				body.find('#xkNr').append(isNull(data.xkNr));
+				body.find('#xkJdrq').append(isNull(data.xkJdrq));
+				body.find('#xkYxqz').append(isNull(data.xkYxqz));
+				body.find('#xkYxqzi').append(isNull(data.xkYxqzi));
+				body.find('#xkXkjg').append(isNull(data.xkXkjg));
+				body.find('#xkXkjgdm').append(isNull(data.xkXkjgdm));
+				body.find('#xkSjly').append(isNull(data.xkSjly));
+				body.find('#xkSjlydm').append(isNull(data.xkSjlydm));
+				body.find('#xkSgssx').append(isNull(data.xkSgssx));
+			},
+			yes: function (e) {
+				let data = ($("#xzxk_list_show").data())[alpId];
+				checkFunctionAuth(null, data.bte100, null, null, "RCRS_0133");
+			}
+		});
+	}
+
+	/*行政处罚详情页*/
+	function doPunishDetail(appId){
+		var w = ($(window).width() * 0.5);
+		var h = ($(window).height() - 250);
+		parent.layer.open({
+			resize: false,
+			maxmin:false,
+			moveOut:true,
+			title: '公示',
+			shadeClose: true,
+			area: [w + 'px', h + 'px'],
+			btn:['异议申请', '关闭'],
+			type: 2,
+			content: 'pages/doublePublic/xzcfDetail.html',
+			success: function (layero, index) {
+				var body = parent.layer.getChildFrame('body', 0);
+				var data = ($("#punish_list_show").data())[appId];
+				body.find('#cfXdrMc').append(isNull(data.cfXdrMc));
+				body.find('#cfXdrLb').append(isNull(data.cfXdrLb));
+				body.find('#cfXdrShxym').append(isNull(data.cfXdrShxym));
+				body.find('#cfWsh').append(isNull(data.cfWsh));
+				body.find('#cfWfxw').append(isNull(data.cfWfxw));
+				body.find('#cfSy').append(isNull(data.cfSy));
+				body.find('#cfYj').append(isNull(data.cfYj));
+				body.find('#cfCflb').append(isNull(data.cfCflb));
+				body.find('#cfNr').append(isNull(data.cfNr));
+				body.find('#cfNrFk').append(isNull(data.cfNrFk));
+				body.find('#cfNrWfff').append(isNull(data.cfNrWfff));
+				body.find('#cfNrZkdx').append(isNull(data.cfNrZkdx));
+				body.find('#cfJdrq').append(isNull(data.cfJdrq));
+				body.find('#cfYxq').append(isNull(data.cfYxq));
+				body.find('#cfGsjzq').append(isNull(data.cfGsjzq));
+				body.find('#cfCfjg').append(isNull(data.cfCfjg));
+				body.find('#cfCfjgdm').append(isNull(data.cfCfjgdm));
+				body.find('#cfSjly').append(isNull(data.cfSjly));
+				body.find('#cfSjlydm').append(isNull(data.cfSjlydm));
+				body.find('#cfSgssx').append(isNull(data.cfSgssx));
+			},
+			yes: function (e) {
+				let data = ($("#punish_list_show").data())[appId];
+				checkFunctionAuth(null, data.bte100, null, null, "RCRS_0133");
+			}
+		});
+	}
+
+	/* 行政许可展示分页 */
+	function showPage(totalPage, totalSize){
+		$("#serviceList_page").whjPaging({
+			totalPage: totalPage,
+			totalSize: totalSize,
+			callBack: function (currPage, pageSize) {
+				formdata.page = currPage;
+				getServiceList();
+			}
+		});
+	}
+
+	/*行政处罚分页*/
+	function punishShowpage(totalPage, totalSize){
+		$("#punish_serviceList_page").whjPaging({
+			totalPage: totalPage,
+			totalSize: totalSize,
+			callBack: function (currPage, pageSize) {
+				punishFormData.page = currPage;
+				getPunishServiceList();
+			}
+		});
+	}
+
+	/*行政许可接口*/
+	function getServiceList(){
+		xzxkGsRequest(formdata, showServiceList);
+	}
+
+	/*处罚查询接口*/
+	function getPunishServiceList(){
+		punishRequest(punishFormData, showPunishServiceList);
+	}
+
+	/*职称评审公示公告*/
+	function searchZcpsgsgg(){
+		zcpsgsggFormData.currentPage = 1;
+		var aab301 = $("#aab301").val();
+		zcpsgsggFormData.aab301 = aab301;
+		var age192 = $("#age192").val();
+		zcpsgsggFormData.age192 = age192;
+
+
+		/*var areacode = $("#areaCity").val();
+		if(areacode!=null && areacode!="") {
+			zcggFormData.areaCode = areacode;
+		}else{
+			getCity();
+			zcggFormData.areaCode = GLOAB_AREACODE;
+			$("#areaCity").val(zcggFormData.areaCode);
+			var form = layui.form;//高版本建议把括号去掉，有的低版本，需要加()
+			form.render('select');
+		}*/
+		getZcpsServiceList();
+	}
+
+	/*人才落户公示*/
+	function searchRclhgs(){
+		var gloabArea = GLOAB_AREACODE;
+		var time1 = new Date().Format("yyyyMMdd"); //当前时间
+		if('320500'==gloabArea) {
+			rclhgsFormData.aab301 = gloabArea;
+			//rclhgsFormData.aab301='320500';
+			rclhgsFormData.gsrq = time1;
+			getRclhgsServiceList();
+		}
+	}
+
+	//行政许可
+	function searchXK(){
+		$("#sgs_catalog_list_show_xk").empty();
+		var xkAreaCity = $("#xkAreaCity").val();
+		if(!xkAreaCity){
+			xkAreaCity = GLOAB_AREACODE;
+			$("#xkAreaCity").val(xkAreaCity);
+			var form = layui.form;//高版本建议把括号去掉，有的低版本，需要加()
+			form.render('select');
+		}
+		var html1 = "<ul><li><a href=\"javascript:void(0)\" onclick=\"onSgsCatalog('one1')\" ><span class='list_title'>设立技工学校审批</span></a><div class='clear'></div></li></ul>";
+		var html2 = "<ul><li><a href=\"javascript:void(0)\" onclick=\"onSgsCatalog('one2')\" ><span class='list_title'>中外合作职业技能培训项目设立审批</span></a><div class='clear'></div></li></ul>";
+		var html3 = "<ul><li><a href=\"javascript:void(0)\" onclick=\"onSgsCatalog('one3')\" ><span class='list_title'>以技能为主的国外职业资格证书及发证机构资格审核和注册</span></a><div class='clear'></div></li></ul>";
+		var html4 = "<ul><li><a href=\"javascript:void(0)\" onclick=\"onSgsCatalog('one4')\"><span class='list_title'>中外合作职业技能培训机构设立、分立、合并、变更及终止审批</span></a><div class='clear'></div></li></ul>";
+		/*
+                var html5 = "<ul><li><a href=\"javascript:void(0)\" onclick=\"onSgsCatalog('one5')\"><span class='list_title'>补充保险经办机构资格认定</span></a><div class='clear'></div></li></ul>"
+        */
+		var html6 = "<ul><li><a href=\"javascript:void(0)\" onclick=\"onSgsCatalog('one6')\" ><span class='list_title'>人力资源服务许可</span></a><div class='clear'></div></li></ul>";
+		if(xkAreaCity == "329900" || xkAreaCity == "320000") {
+			$("#sgs_catalog_list_show_xk").append(html1);
+			$("#sgs_catalog_list_show_xk").append(html2);
+			$("#sgs_catalog_list_show_xk").append(html3);
+			$("#sgs_catalog_list_show_xk").append(html4);
+			$("#sgs_catalog_list_show_xk").append(html6);
+		}else{
+			$("#sgs_catalog_list_show_xk").append(html6);
+		}
+	}
+
+	//行政处罚
+	function searchCF(){
+		$("#sgs_catalog_list_show_cf").empty();
+		var cfAreaCity = $("#cfAreaCity").val();
+		if(!cfAreaCity){
+			cfAreaCity = GLOAB_AREACODE;
+			$("#cfAreaCity").val(cfAreaCity);
+			var form = layui.form;//高版本建议把括号去掉，有的低版本，需要加()
+			form.render('select');
+		}
+		var html1 = "<ul><li><a href=\"javascript:void(0)\" onclick=\"onSgsCatalog('one7')\"><span class='list_title'>违反职业技能培训管理规定的处罚</span></a><div class='clear'></div></li></ul>";
+		var html2 = "<ul><li><a href=\"javascript:void(0)\" onclick=\"onSgsCatalog('one8')\"><span class='list_title'>对经营性人力资源服务机构开展人力资源服务业务未备案的处罚</span></a><div class='clear'></div></li></ul>";
+		var html3 = "<ul><li><a href=\"javascript:void(0)\" onclick=\"onSgsCatalog('one9')\"><span class='list_title'>未经授权从事人事代理业务的处罚</span></a><div class='clear'></div></li></ul>";
+		var html4 = "<ul><li><a href=\"javascript:void(0)\" onclick=\"onSgsCatalog('one10')\"><span class='list_title'>对经营性人力资源服务机构设立分支机构、办理变更或者注销登记未书面报告的处罚</span></a><div class='clear'></div></li></ul>";
+		var html5 = "<ul><li><a href=\"javascript:void(0)\" onclick=\"onSgsCatalog('one11')\"><span class='list_title'>对经营性人力资源服务机构未明示有关事项的处罚</span></a><div class='clear'></div></li></ul>";
+		var html6 = "<ul><li><a href=\"javascript:void(0)\" onclick=\"onSgsCatalog('one12')\"><span class='list_title'>对人力资源服务机构未按规定建立健全内部制度或者保存服务台账的处罚</span></a><div class='clear'></div></li></ul>";
+		var html7 = "<ul><li><a href=\"javascript:void(0)\" onclick=\"onSgsCatalog('one13')\"><span class='list_title'>对经营性人力资源服务机构未按规定提交经营情况年度报告的处罚</span></a><div class='clear'></div></li></ul>";
+		// var html8 = "<ul><li><a href=\"javascript:void(0)\" onclick=\"onSgsCatalog('one14')\"><span class='list_title'>专业技术人员继续教育培训机构发布虚假培训广告的处罚</span></a><div class='clear'></div></li></ul>";
+		var html9 = "<ul><li><a href=\"javascript:void(0)\" onclick=\"onSgsCatalog('one15')\"><span class='list_title'>骗取社会保险待遇或基金支出的处罚</span></a><div class='clear'></div></li></ul>";
+		if(cfAreaCity == "329900" || cfAreaCity == "320000") {
+			$("#sgs_catalog_list_show_cf").append(html1);
+			$("#sgs_catalog_list_show_cf").append(html2);
+			$("#sgs_catalog_list_show_cf").append(html3);
+			$("#sgs_catalog_list_show_cf").append(html4);
+			$("#sgs_catalog_list_show_cf").append(html5);
+			$("#sgs_catalog_list_show_cf").append(html6);
+			$("#sgs_catalog_list_show_cf").append(html7);
+			// $("#sgs_catalog_list_show_cf").append(html8);
+			$("#sgs_catalog_list_show_cf").append(html9);
+		}
+	}
+
+	/* 人力资源业务备案点击搜索分页 */
+	function searchRcrsrlzy() {
+		var rcrsrlzyCity1 = $("#rcrsrlzyCity1").val();
+		if(rcrsrlzyCity1!=null && rcrsrlzyCity1!="") {
+			rsrcrlzyFormData.aab301 = rcrsrlzyCity1;
+		}else{
+			getCity();
+			rsrcrlzyFormData.aab301 = GLOAB_AREACODE;
+			$("#rcrsrlzyCity1").val(rsrcrlzyFormData.aab301);
+			var form = layui.form;//高版本建议把括号去掉，有的低版本，需要加()
+			form.render('select');
+		}
+		getRlzyfwxkServiceList();
+	}
+
+	/*人力资源业务备案公告接口*/
+	function getRlzyfwxkServiceList(){
+		rsrcRlzyRequest(rsrcrlzyFormData, showRlzyfwxkServiceList);
+	}
+
+	/*人力资源业务备案公告列表查询*/
+	function showRlzyfwxkServiceList(data){
+		var dataMap = {};
+		$("#rcrsrlzy_list_show").empty();
+		var page = data.map.map.data;
+		if(page.records != null && page.records.length >0){
+			var html = "<table><tbody><tr><th>机构名称</th><th>行政区划</th><th>备案日期</th></tr>";
+			$.each(page.records, function(k, v){
+				dataMap[v.aab998] = v;
+				html += "<tr><td><a class=\"big-link blue\" onclick=\"doRcrsRlzyDetail('"+v.aab998+"')\" >"+v.aab004+"</a></td>";
+				html += "<td>"+v.aab301+"</td>";
+				html += "<td>"+v.bee640+"</td>";
+				html += "</tr>";
+			});
+			html += "</tbody></table>";
+			$("#rcrsrlzy_list_show").append(html);
+			$("#rcrsrlzy_list_show").append("<div class='clear'></div>");
+			if(page.current == 1){
+				$("#rcrsrlzyList_page").empty();
+				var totalPage = parseInt(page.total/page.size);
+				showRcrsrlzyPage(page.total%page.size > 0?(totalPage + 1):totalPage, page.total);
+			}
+		}else{
+			var html = "<table><tbody><tr><th>行政区划</th><th>机构名称</th><th>备案日期</th></tr><tr><td colspan='3'><div class=\"zcgg_zwsj\"><img src=\"pages/doublePublic/images/img_zwsj.png\"/><div>近7日无公告</div></div></td></tr></tbody></table>";
+			$("#rcrsrlzy_list_show").append(html);
+			$("#rcrsrlzyList_page").empty();
+		}
+		$("#rcrsrlzy_list_show").data(dataMap);
+	}
+
+	/**
+	 * 人力资源业务备案公告详情查询
+	 */
+	function doRcrsRlzyDetail(aab998) {
+		var w = ($(window).width() * 0.5);
+		var h = ($(window).height() - 350);
+		parent.layer.open({
+			resize: false,
+			maxmin:false,
+			moveOut:true,
+			title: '公告',
+			shadeClose: true,
+			area: [w + 'px', h + 'px'],
+			btn:['关闭'],
+			type: 2,
+			content: 'pages/doublePublic/rsrcRlzyDetail.html',
+			success: function (layero, index) {
+				var body = parent.layer.getChildFrame('body', 0);
+				var data = ($("#rcrsrlzy_list_show").data())[aab998];
+				body.find('#aab004').append(isNull(data.aab004));
+				body.find('#aab998').append(isNull(data.aab998));
+				body.find('#aae271').append(isNull(data.aae271));
+				body.find('#aab013').append(isNull(data.aab013));
+				body.find('#bec601').append(isNull(data.bec601));
+				body.find('#bee628').append(isNull(data.bee628));
+				body.find('#bee640').append(isNull(data.bee640));
+				body.find('#bee629').append(isNull(data.bee629));
+			}
+		});
+	}
+
+	function showRcrsrlzyPage(totalPage, totalSize){
+		$("#rcrsrlzyList_page").whjPaging({
+			totalPage: totalPage,
+			totalSize: totalSize,
+			callBack: function (currPage, pageSize) {
+				rsrcrlzyFormData.currentPage = currPage;
+				getRlzyfwxkServiceList();
+			}
+		});
+	}
+
+	/*送达公告*/
+	function searchSdgg(documentsType){
+		//1：工伤认定 2：劳动能力鉴定
+		if(documentsType == '1') {
+			sdgg_gsrdFormData.pageNum = 1;
+
+			//工伤认定
+			sdgg_gsrdFormData.documentsType = "1";
+
+			//行政区划
+			var operatorArea = $("#gsrd_tree2").val();
+			if(operatorArea!=null && operatorArea!="" && operatorArea !="320000000000") {
+				operatorArea = operatorArea.substr(0,6);
+				sdgg_gsrdFormData.operatorArea = operatorArea;
+			}else{
+				sdgg_gsrdFormData.operatorArea="";
+			}
+			//单位全称
+			var unitName = $("#gsjd_unitName").val();
+			sdgg_gsrdFormData.unitName = unitName;
+
+			//劳动者姓名
+			var name = $("#gsjd_name").val();
+			sdgg_gsrdFormData.name = name;
+
+		} else if(documentsType == '2') { //劳动能力鉴定
+			sdgg_ldnljdFormData.pageNum = 1;
+			//劳动能力鉴定
+			sdgg_ldnljdFormData.documentsType = "2";
+
+			//行政区划
+			var operatorArea = $("#ldnljd_tree2").val();
+			if(operatorArea!=null && operatorArea!="" && operatorArea !="320000000000") {
+				operatorArea = operatorArea.substr(0,6);
+				sdgg_ldnljdFormData.operatorArea = operatorArea;
+			}else{
+				sdgg_ldnljdFormData.operatorArea = "";
+			}
+
+			//单位全称
+			var unitName = $("#ldnl_unitName").val();
+			sdgg_ldnljdFormData.unitName = unitName;
+
+			//劳动者姓名
+			var name = $("#ldnl_name").val();
+			sdgg_ldnljdFormData.name = name;
+		}
+		getSdggServiceList(documentsType);
+	}
+
+	//送达公告列表
+	function getSdggServiceList(documentsType){
+		if(documentsType=='1') {
+			sdggListRequest(sdgg_gsrdFormData, showGdggServiceList);
+		}else if(documentsType=='2') {
+			sdggListRequest(sdgg_ldnljdFormData, showLdnljdServiceList);
+		}
+	}
+
+	//送达公告-工伤认定
+	function showGdggServiceList(data){
+		$("#gsrdListShow").empty();
+		var page = data.map.data;
+		if(page.decidenoticenSendDetailedListDTOList !=null && page.decidenoticenSendDetailedListDTOList.length >0){
+			var html = "<ul>";
+			$.each(page.decidenoticenSendDetailedListDTOList, function(k, v){
+				html += "<li><a href=\"javascript:void(0)\" onclick=\"onSdggDetail('"+v.id+"','"+v.decidenoticen+"');\"><span class=\"list_title\">"+v.decidenoticen+"</span><i>"+v.time+"</i></a><div class=\"clear\"></div></li>";
+			});
+			html += "</ul>";
+			$("#gsrdListShow").append(html);
+			if(page.pageNum == 1){
+				$("#gsrd_serviceList_page").empty();
+				var totalPage = parseInt(page.totalCount/page.pageSize);
+				gsrdShowPage(page.totalCount%page.pageSize > 0?(totalPage + 1):totalPage, page.totalCount);
+			}
+		} else {
+			$("#gsrdListShow").append("<div class='zcgg_zwsj'><img src='pages/doublePublic/images/img_zwsj.png'/><div>近7日无公告</div></div>");
+			$("#gsrd_serviceList_page").empty();
+		}
+	}
+
+	//送达公告-工伤认定-分页
+	function gsrdShowPage(totalPage, totalSize){
+		$("#gsrd_serviceList_page").whjPaging({
+			totalPage: totalPage,
+			totalSize: totalSize,
+			callBack: function (currPage, pageSize) {
+				sdgg_gsrdFormData.pageNum = currPage;
+				getSdggServiceList('1');
+			}
+		});
+	}
+
+	//送达公告-劳动能力鉴定
+	function showLdnljdServiceList(data){
+		$("#ldnljdListShow").empty();
+		var page = data.map.data;
+		if(page.decidenoticenSendDetailedListDTOList !=null && page.decidenoticenSendDetailedListDTOList.length >0){
+			var html = "<ul>";
+			$.each(page.decidenoticenSendDetailedListDTOList, function(k, v){
+				html += "<li><a href=\"javascript:void(0)\" onclick=\"onSdggDetail('"+v.id+"','"+v.decidenoticen+"');\"><span class=\"list_title\">"+v.decidenoticen+"</span><i>"+v.time+"</i></a><div class=\"clear\"></div></li>";
+			});
+			html += "</ul>";
+			$("#ldnljdListShow").append(html);
+			if(page.pageNum == 1){
+				$("#ldnljd_serviceList_page").empty();
+				var totalPage = parseInt(page.totalCount/page.pageSize);
+				ldnljdShowPage(page.totalCount%page.pageSize > 0?(totalPage + 1):totalPage, page.totalCount);
+			}
+		} else {
+			$("#ldnljdListShow").append("<div class='zcgg_zwsj'><img src='pages/doublePublic/images/img_zwsj.png'/><div>近7日无公告</div></div>");
+			$("#ldnljd_serviceList_page").empty();
+		}
+	}
+
+	//送达公告-劳动能力鉴定-分页
+	function ldnljdShowPage(totalPage, totalSize){
+		$("#ldnljd_serviceList_page").whjPaging({
+			totalPage: totalPage,
+			totalSize: totalSize,
+			callBack: function (currPage, pageSize) {
+				sdgg_ldnljdFormData.pageNum = currPage;
+				getSdggServiceList('2');
+			}
+		});
+	}
+
+	var decidenoticenTitle = "";
+	//送达公告-详情
+	function onSdggDetail(id,decidenoticen) {
+		decidenoticenTitle = "";
+		sdggDetailFormData.id = id;
+		decidenoticenTitle=decidenoticen;
+		sdggDetailRequest(sdggDetailFormData, showGdggDetailServiceList);
+	}
+	//送达公告-详情
+	function showGdggDetailServiceList(data){
+		var page = data.map;
+		if(page.data != null && page.data.length>0) {
+			page = page.data[0];
+			var w = ($(window).width() * 0.8);
+			var h = ($(window).height() );
+			parent.layer.open({
+				resize: false,
+				maxmin:false,
+				moveOut:true,
+				title: '公告',
+				shadeClose: true,
+				area: [w + 'px', h + 'px'],
+				btn:['关闭'],
+				type: 2,
+				content: 'pages/doublePublic/ggsdGsrdLdnljdDetail.html',
+				success: function (layero, index) {
+					var body = parent.layer.getChildFrame('body', 0);
+					body.find('#decidenoticen').append(decidenoticenTitle); //
+					var newTitle = "";
+					if(page.title=="公告") {
+						newTitle = page.title.substr(0, 1) + "&nbsp;&nbsp;&nbsp;&nbsp;" + page.title.substr(1, 1);
+					} else{
+						newTitle = page.title;
+					}
+
+					body.find('#title').append(newTitle); //抬头
+					body.find('#signUpTime').append(page.signUpTime); //落款时间
+					body.find('#signUpName').append(page.signUpName);
+					body.find('#depict').append(page.depict);
+					body.find('#subject').append(page.subject+"：");
+					body.find('#releaseTime').append(page.releaseTime); //发布时间
+					body.find('#source').append(page.source); //来源
+					body.find('#sendFailCircs').append(page.sendFailCircs); //来源
+					body.find('#litigation').append(page.litigation); //来源
+				}
+			});
+		} else {
+			layer.alert("暂无详情信息！");
+		}
+	}
+
+	function isNull(value) {
+		if (value!=null && value != "undefined" && value != 0 && value !="null") {
+			return value;
+		} else {
+			return "";
+		}
+	}
+
+	function onSgsCatalog(name){
+		var w = ($(window).width() * 0.8);
+		var h = ($(window).height() - 300);
+		var url = "";
+		if(name == "one1"){//设立技工学校审批
+			url = "pages/doublePublic/sgscatalog/ggxxslsp.html";
+		} else if(name == "one2") {
+			url = "pages/doublePublic/sgscatalog/zwhzzyjnpxxmslsp.html";
+		} else if(name == "one3") {
+			url = "pages/doublePublic/sgscatalog/gwzyzgzs.html";
+		} else if(name == "one4") {
+			url = "pages/doublePublic/sgscatalog/zwhzpxjg.html";
+		} else if(name == "one5") {
+			url = "pages/doublePublic/sgscatalog/bcbxjbzgrd.html";
+		} else if(name == "one6") {
+			url = "pages/doublePublic/sgscatalog/slrlzyfwglxk.html";
+		} else if(name == "one7") {
+			url = "pages/doublePublic/sgscatalog/320214044000.html";
+		} else if(name == "one8") {
+			url = "pages/doublePublic/sgscatalog/320214074000.html";
+		} else if(name == "one9") {
+			url = "pages/doublePublic/sgscatalog/320214036000.html";
+		} else if(name == "one10") {
+			url = "pages/doublePublic/sgscatalog/320214066000.html";
+		}else if(name == "one11") {
+			url = "pages/doublePublic/sgscatalog/320214072000.html";
+		}else if(name == "one12") {
+			url = "pages/doublePublic/sgscatalog/320214069000.html";
+		}else if(name == "one13") {
+			url = "pages/doublePublic/sgscatalog/320214076000.html";
+		}else if(name == "one14") {
+			url = "pages/doublePublic/sgscatalog/320214038000.html";
+		}else if(name == "one15") {
+			url = "pages/doublePublic/sgscatalog/320214059000.html";
+		}
+		var index;
+		index = parent.layer.open({ //在父窗口打开
+			resize: false,
+			maxmin: false,
+			moveOut: true,
+			title: false,
+			shadeClose: true,
+			area: [w + 'px', h + 'px'],
+			btn: ['关闭'],
+			type: 2,
+			content: url
+		});
+	}
+
+	function changeScrollTop(){
+		parent.document.documentElement.scrollTop = parent.document.body.scrollTop = 100;
+	}
+	/*行政许可公示End*/
+
+	//送达公告-详情
+	function onAreaList() {
+		//areaListRequest(test11);
+		//var data = [];
+		$.ajax({
+			url: areaListUrl,    //后台数据请求地址
+			type: "get",
+			async:false,
+			success: function(data){
+				areaDataList =data;
+			}
+		});
+		areaData = areaDataList.map.result;
+		console.log(areaData);
+	}
+
+	Date.prototype.Format = function (fmt) { // author: meizz
+		var o = {
+			"M+": this.getMonth() + 1, // 月份
+			"d+": this.getDate(), // 日
+			"h+": this.getHours(), // 小时
+			"m+": this.getMinutes(), // 分
+			"s+": this.getSeconds(), // 秒
+			"q+": Math.floor((this.getMonth() + 3) / 3), // 季度
+			"S": this.getMilliseconds() // 毫秒
+		};
+		if (/(y+)/.test(fmt))
+			fmt = fmt.replace(RegExp.$1, (this.getFullYear() + "").substr(4 - RegExp.$1.length));
+		for (var k in o)
+			if (new RegExp("(" + k + ")").test(fmt)) fmt = fmt.replace(RegExp.$1, (RegExp.$1.length == 1) ? (o[k]) : (("00" + o[k]).substr(("" + o[k]).length)));
+		return fmt;
+	}
+
+	/* 农民工工资公告 */
+	function searchNmggz(){
+		nmggzFormData.currentPage = 1;
+		var age192 = $("#nmggz_age192").val();
+		nmggzFormData.age192 = age192;
+
+		var areacode = $("#areaCity_Nmggz").val();
+		if(areacode!=null && areacode!="") {
+			nmggzFormData.aab301 = areacode;
+		}else{
+			nmggzFormData.aab301 = "";
+		}
+		getBackgroundRequestCommon(nmggzbzjUrl, nmggzFormData, showNmggzServiceList);
+	}
+
+	function showNmggzServiceList(data){
+		var dataMap = {};
+		$("#nmggzNoticeListShow").empty();
+		var page = data.map.data;
+		if(page.list !=null && page.list.length >0){
+			var html = "<ul>";
+			$.each(page.list, function(k, v){
+				dataMap[v.noticeId] = v;
+				var areaCodeText = "";
+				if(v.aab301Text != null && v.aab301Text !="" && v.aab301Text !="null"){
+					areaCodeText = "["+v.aab301Text+"]";
+				}
+				html += "<li><a onclick=\"onNmggzDetail('"+v.noticeId+"');\"><span class='list_cs'>"+areaCodeText+"</span><span class='list_title' " +
+						"style='display: inline-block;max-width: 6.8rem;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;line-height: 0.4rem;margin-bottom: -0.13rem;' title='"+v.age192+"'>";
+				html += v.age192+"</span><span class='list-time'>"+v.releaseDate+"</span></a><div class='clear'></div></li>";
+			});
+			html += "</ul>";
+			$("#nmggzNoticeListShow").append(html);
+			if(page.page == 1){
+				$("#nmggz_notice_serviceList_page").empty();
+				var totalPage = parseInt(page.total/page.count);
+				nmggzShowPage(page.total%page.count > 0?(totalPage + 1):totalPage, page.total);
+			}
+		}else {
+			$("#nmggzNoticeListShow").append("<div class=\"zcgg_zwsj\"><img src=\"pages/doublePublic/images/img_zwsj.png\"/><div>近7日无公告</div></div>");
+			$("#nmggz_notice_serviceList_page").empty();
+		}
+		$("#nmggzNoticeListShow").data(dataMap);
+	}
+
+	function nmggzShowPage(totalPage, totalSize){
+		$("#nmggz_notice_serviceList_page").whjPaging({
+			totalPage: totalPage,
+			totalSize: totalSize,
+			callBack: function (currPage, pageSize) {
+				nmggzFormData.currentPage = currPage;
+				getBackgroundRequestCommon(nmggzbzjUrl, nmggzFormData, showNmggzServiceList);
+			}
+		});
+	}
+
+	function onNmggzDetail(noticeId){
+		var w = ($(window).width() * 0.8);
+		var h = ($(window).height() - 250);
+		parent.layer.open({
+			resize: false,
+			maxmin:false,
+			moveOut:true,
+			title: '公告',
+			shadeClose: true,
+			area: [w + 'px', h + 'px'],
+			btn:['关闭'],
+			type: 2,
+			content: 'pages/doublePublic/nmggzDetail.html',
+			success: function (layero, index) {
+				var body = parent.layer.getChildFrame('body', 0);
+				var data = ($("#nmggzNoticeListShow").data())[noticeId];
+				body.find('#age192').append(data.age192);
+				var contentHtml = "";
+				if(data.contentList != null && data.contentList.length >0 ){
+					$.each(data.contentList, function(k, v){
+						contentHtml += "<p>"+ v +"</p>";
+					});
+					contentHtml += "<div class=\"clear\"></div>";
+				}
+				body.find('#content').append(contentHtml);
+				body.find('#left_one').append(data.age194);
+				body.find('#left_two').append(data.age195);
+			}
+		});
+	}
+
+
+	/* 病残津贴领取人员公式 */
+	function searchBcjt(){
+		let bcjtObj = new Object;
+		var areacode = $("#areaCity_bcjt").val();
+		if(areacode!=null && areacode!="") {
+			bcjtObj.socialPoolCode = areacode;
+		}else{
+			bcjtObj.socialPoolCode = "";
+		}
+		getBackgroundRequestCommon(bcjtListjUrl, bcjtObj, showBcjtServiceList);
+	}
+
+	function showBcjtServiceList(response){
+		$("#bcjtNoticeListShow").empty();
+		var list = response.map.data;
+		if(list !=null && list.length >0){
+			var html = "<ul>";
+			$.each(list, function(k, v){
+				var areaCodeText = "";
+				if(v.socialPoolCodeText != null && v.socialPoolCodeText !="" && v.socialPoolCodeText !="null"){
+					areaCodeText = "["+v.socialPoolCodeText+"]";
+				}
+				html += "<li><a onclick=\"onBcjtDetail('"+v.batchNo+"');\"><span class='list_cs'>"+areaCodeText+"</span><span class='list_title' " +
+						"style='display: inline-block;max-width: 6.8rem;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;line-height: 0.4rem;margin-bottom: -0.13rem;' title='"+v.title+"'>";
+				html += v.title+"</span><span class='list-time'>"+v.announcementBeginTime+"</span></a><div class='clear'></div></li>";
+			});
+			html += "</ul>";
+			$("#bcjtNoticeListShow").append(html);
+		}else {
+			$("#bcjtNoticeListShow").append("<div class=\"zcgg_zwsj\"><img src=\"pages/doublePublic/images/img_zwsj.png\"/><div>近7日无公告</div></div>");
+		}
+	}
+
+	var all_batchNo = null;
+	function onBcjtDetail(batchNo){
+		all_batchNo = batchNo;
+		let bcjtObj = new Object;
+		bcjtObj.batchNo = batchNo;
+		getBackgroundRequestCommon(bcjtDetailUrl, bcjtObj, showBcjtDetail);
+	}
+
+	function showBcjtDetail(response){
+		let list = response.map.data ;
+		if(list != null && list.length >0){
+			let detail = list[0];
+			var w = ($(window).width() * 0.8);
+			var h = ($(window).height()>1200?850: ($(window).height()- 250));
+			parent.layer.open({
+				resize: false,
+				maxmin:false,
+				moveOut:true,
+				title: '公告',
+				shadeClose: true,
+				area: [w + 'px', h + 'px'],
+				btn:['关闭'],
+				type: 2,
+				content: 'pages/doublePublic/bcjtlqDetail.html',
+				success: function (layero, index) {
+					var body = parent.layer.getChildFrame('body', 0);
+					body.find('#title').append(detail.title);
+					body.find('#releaseTime').append(detail.announcementBeginTime);
+					body.find('#source').append(detail.source);
+					body.find('#text').append(detail.text);
+					body.find('#annex').append(detail.annex);
+					// ("onclick", "parent.downloadBcjt('"+detail.title+"', '"+all_batchNo+"')");
+					body.find('#annex').on('click', function() {
+						downloadBcjt(detail.title, all_batchNo);
+					});
+					// ("onclick", "parent.downloadBcjt('"+detail.title+"', '"+all_batchNo+"')");
+					body.find('#left_one').append(detail.sign);
+					body.find('#left_two').append(detail.signTime);
+				}
+			});
+		}
+	}
+
+	var bctjTitle = null;
+	function downloadBcjt(title, batchNo){
+		bctjTitle = title;
+		let downObj = new Object;
+		downObj.batchNo = batchNo;
+		getBackgroundRequestCommon(bcjtBase64Url, downObj, showBcjtPdf);
+	}
+
+	/* 特殊工种提前退休人员公式 */
+	function searchTsgz(){
+		let bcjtObj = new Object;
+		var areacode = $("#areaCity_tsgz").val();
+		if(areacode!=null && areacode!="") {
+			bcjtObj.socialPoolCode = areacode;
+		}else{
+			bcjtObj.socialPoolCode = "";
+		}
+		getBackgroundRequestCommon(tsgzListjUrl, bcjtObj, showTsgzServiceList);
+	}
+
+	function showTsgzServiceList(response){
+		$("#tsgzNoticeListShow").empty();
+		var list = response.map.data;
+		if(list !=null && list.length >0){
+			var html = "<ul>";
+			$.each(list, function(k, v){
+				var areaCodeText = "";
+				if(v.socialPoolCodeText != null && v.socialPoolCodeText !="" && v.socialPoolCodeText !="null"){
+					areaCodeText = "["+v.socialPoolCodeText+"]";
+				}
+				html += "<li><a onclick=\"onTsgzDetail('"+v.batchNo+"');\"><span class='list_cs'>"+areaCodeText+"</span><span class='list_title' " +
+						"style='display: inline-block;max-width: 6.8rem;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;line-height: 0.4rem;margin-bottom: -0.13rem;' title='"+v.title+"'>";
+				html += v.title+"</span><span class='list-time'>"+v.announcementBeginTime+"</span></a><div class='clear'></div></li>";
+			});
+			html += "</ul>";
+			$("#tsgzNoticeListShow").append(html);
+		}else {
+			$("#tsgzNoticeListShow").append("<div class=\"zcgg_zwsj\"><img src=\"pages/doublePublic/images/img_zwsj.png\"/><div>近7日无公告</div></div>");
+		}
+	}
+
+	var tsgz_batchNo = null;
+	function onTsgzDetail(batchNo){
+		tsgz_batchNo = batchNo;
+		let bcjtObj = new Object;
+		bcjtObj.batchNo = batchNo;
+		getBackgroundRequestCommon(tsgzDetailUrl, bcjtObj, showTsgzDetail);
+	}
+
+	function showTsgzDetail(response){
+		let list = response.map.data ;
+		if(list != null && list.length >0){
+			let detail = list[0];
+			debugger;
+			let outerHeight = window.outerHeight;
+			let innerHeight = window.innerHeight;
+			let height = screen.height;
+			var w = ($(window).width() * 0.8);
+			var h = ($(window).height()>1200?850: ($(window).height()- 250));
+			parent.layer.open({
+				resize: false,
+				maxmin:false,
+				moveOut:true,
+				title: '公告',
+				shadeClose: true,
+				area: [w + 'px', h + 'px'],
+				btn:['关闭'],
+				type: 2,
+				content: 'pages/doublePublic/bcjtlqDetail.html',
+				success: function (layero, index) {
+					var body = parent.layer.getChildFrame('body', 0);
+					body.find('#title').append(detail.title);
+					body.find('#releaseTime').append(detail.announcementBeginTime);
+					body.find('#source').append(detail.source);
+					body.find('#text').append(detail.text);
+					body.find('#annex').append(detail.annex);
+					// ("onclick", "parent.downloadBcjt('"+detail.title+"', '"+all_batchNo+"')");
+					body.find('#annex').on('click', function() {
+						downloadTsgz(detail.title, tsgz_batchNo);
+					});
+					// ("onclick", "parent.downloadBcjt('"+detail.title+"', '"+all_batchNo+"')");
+					body.find('#left_one').append(detail.sign);
+					body.find('#left_two').append(detail.signTime);
+				}
+			});
+		}
+	}
+
+	function downloadTsgz(title, batchNo){
+		bctjTitle = title;
+		let downObj = new Object;
+		downObj.batchNo = batchNo;
+		getBackgroundRequestCommon(tsgzBase64Url, downObj, showBcjtPdf);
+	}
+
+	function showBcjtPdf(response){
+		if(response.appcode = '0'){
+			let pdfBase64 = response.map.data;
+			var bufferArray = base64ToArrayBuffer(pdfBase64);
+			var blobStore = new Blob([bufferArray], { type: "application/pdf" });
+			if (window.navigator && window.navigator.msSaveOrOpenBlob) {
+				window.navigator.msSaveOrOpenBlob(blobStore);
+				return;
+			}
+			var data = window.URL.createObjectURL(blobStore);
+			var link = document.createElement('a');
+			document.body.appendChild(link);
+			link.href = data;
+			var timestamp = Date.parse(new Date());
+			link.download = bctjTitle + "-" +timestamp + ".pdf";
+			link.click();
+			window.URL.revokeObjectURL(data);
+			link.remove();
+		}else{
+			alert("下载文件失败");
+		}
+	}
+
+	function base64ToArrayBuffer(data) {
+		var bString = window.atob(data);
+		var bLength = bString.length;
+		var bytes = new Uint8Array(bLength);
+		for (var i = 0; i < bLength; i++) {
+			var ascii = bString.charCodeAt(i);
+			bytes[i] = ascii;
+		}
+		return bytes;
+	}
+</script>
+<!-------0428------->
+<script>
+	<!--
+	/*第一种形式 第二种形式 更换显示样式*/
+	function setTab2(name,cursel,n){
+		try
+		{
+			for(i=1;i<=n;i++){
+				var menu=document.getElementById(name+i);
+				var con=document.getElementById("con_"+name+"_"+i);
+				menu.className=i==cursel?"hover":"";
+				con.style.display=i==cursel?"block":"none";
+
+			}
+		}
+		catch(err)
+		{
+		}
+	}
+	//-->
+</script>
+
+<!-------0428------->
+
+<script src="js/grzx.js"></script>
+</body>
+</html>
